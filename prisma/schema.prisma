@@ -1,0 +1,91 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Category {
+  id     String  @id @default(cuid())
+  slug   String  @unique
+  name   String
+  events Event[]
+}
+
+model Venue {
+  id        String  @id @default(cuid())
+  slug      String  @unique
+  name      String
+  address   String?
+  phone     String?
+  website   String?
+  lat       Float?
+  lng       Float?
+  events    Event[]
+}
+
+model Tag {
+  id     String      @id @default(cuid())
+  slug   String      @unique
+  name   String
+  events EventTag[]
+}
+
+model EventTag {
+  eventId String
+  tagId   String
+  event   Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  tag     Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, tagId])
+}
+
+enum EventSource {
+  SCRAPED
+  COMMUNITY
+}
+
+enum EventStatus {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+model Event {
+  id           String      @id @default(cuid())
+  slug         String      @unique
+  title        String
+  description  String?
+  startDate    DateTime
+  endDate      DateTime?
+  startTime    String?
+  allDay       Boolean     @default(false)
+  imageUrl     String?
+  ticketUrl    String?
+  websiteUrl   String?
+  ageGroup     String?
+  sourceUrl    String?
+  source       EventSource @default(COMMUNITY)
+  status       EventStatus @default(APPROVED)
+  submitterName  String?
+  submitterEmail String?
+
+  categoryId   String?
+  category     Category?   @relation(fields: [categoryId], references: [id])
+
+  venueId      String?
+  venue        Venue?      @relation(fields: [venueId], references: [id])
+
+  tags         EventTag[]
+
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([startDate])
+  @@index([status])
+}

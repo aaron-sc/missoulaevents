@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+:root {
+  /* Ink — the site's primary neutral (chrome, headings, borders, icons).
+     A warm timber/espresso brown-black — like weathered barnwood — deliberately
+     NOT green and NOT a generic cool charcoal, so it never competes with the
+     gold accent or the category colors, and reads distinctly "Montana." */
+  --color-ink-950: #1b140e;
+  --color-ink-900: #251c13;
+  --color-ink-800: #33261a;
+  --color-ink-700: #453423;
+  --color-ink-600: #5c4630;
+  --color-ink-500: #77603f;
+  --color-ink-400: #998058;
+  --color-ink-300: #bfab86;
+  --color-ink-100: #ede4d3;
+
+  /* Pine — demoted from chrome to a single deliberate nature accent
+     (e.g. one icon on the About page). Not used for text/buttons/backgrounds. */
+  --color-pine-950: #0e2018;
+  --color-pine-900: #142e21;
+  --color-pine-800: #1c3f2c;
+  --color-pine-700: #275639;
+  --color-pine-600: #326e47;
+  --color-pine-500: #3f8757;
+  --color-pine-400: #63a875;
+  --color-pine-300: #93c5a2;
+  --color-pine-100: #dcefe1;
+
+  --color-river-900: #0d2f3a;
+  --color-river-700: #1c5b6f;
+  --color-river-600: #21738c;
+  --color-river-500: #2f8ba5;
+  --color-river-400: #5cabc0;
+  --color-river-200: #bfe3ec;
+
+  /* Sunset — repurposed as "Big Sky Gold," the one deliberate brand accent
+     (logo mark, primary CTAs, active states). Not used by any category. */
+  --color-sunset-600: #a2790e;
+  --color-sunset-500: #c9971f;
+  --color-sunset-400: #dbb44f;
+  --color-sunset-300: #e8cd85;
+
+  --color-huckleberry-600: #5b3468;
+  --color-huckleberry-500: #8a3fa3;
+  --color-huckleberry-400: #a476b3;
+
+  /* Category-identity accents — spread around the wheel, away from both
+     green (that's the mistake we're fixing) and the sunset brand accent. */
+  --color-amber-600: #8a6b10;
+  --color-amber-500: #b8901a;
+  --color-amber-400: #d4ac3d;
+
+  --color-indigo-600: #363f8f;
+  --color-indigo-500: #4854b0;
+  --color-indigo-400: #6f79c9;
+
+  --color-slate-600: #3d4f66;
+  --color-slate-500: #536b85;
+  --color-slate-400: #7a8ba3;
+
+  /* special-events: crimson-rose */
+  --color-rust-600: #8f2038;
+  --color-rust-500: #b8304f;
+  --color-rust-400: #d15a75;
+
+  /* the-arts: magenta-rose */
+  --color-berry-600: #9c1f5c;
+  --color-berry-500: #c22e7a;
+  --color-berry-400: #dd5e97;
+
+  /* business: dark brick — well clear of the sunset brand accent */
+  --color-brick-600: #6b2519;
+  --color-brick-500: #8a3226;
+  --color-brick-400: #ac5544;
+
+  --color-granite-900: #22221f;
+  --color-granite-700: #45443d;
+  --color-granite-500: #6b6a60;
+  --color-granite-300: #a8a69a;
+  --color-granite-100: #e4e1d6;
+
+  --color-parchment: #faf6ec;
+  --color-parchment-dim: #f2ecdc;
+
+  --background: var(--color-parchment);
+  --foreground: var(--color-granite-900);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-ink-950: var(--color-ink-950);
+  --color-ink-900: var(--color-ink-900);
+  --color-ink-800: var(--color-ink-800);
+  --color-ink-700: var(--color-ink-700);
+  --color-ink-600: var(--color-ink-600);
+  --color-ink-500: var(--color-ink-500);
+  --color-ink-400: var(--color-ink-400);
+  --color-ink-300: var(--color-ink-300);
+  --color-ink-100: var(--color-ink-100);
+
+  --color-pine-950: var(--color-pine-950);
+  --color-pine-900: var(--color-pine-900);
+  --color-pine-800: var(--color-pine-800);
+  --color-pine-700: var(--color-pine-700);
+  --color-pine-600: var(--color-pine-600);
+  --color-pine-500: var(--color-pine-500);
+  --color-pine-400: var(--color-pine-400);
+  --color-pine-300: var(--color-pine-300);
+  --color-pine-100: var(--color-pine-100);
+
+  --color-river-900: var(--color-river-900);
+  --color-river-700: var(--color-river-700);
+  --color-river-600: var(--color-river-600);
+  --color-river-500: var(--color-river-500);
+  --color-river-400: var(--color-river-400);
+  --color-river-200: var(--color-river-200);
+
+  --color-sunset-600: var(--color-sunset-600);
+  --color-sunset-500: var(--color-sunset-500);
+  --color-sunset-400: var(--color-sunset-400);
+  --color-sunset-300: var(--color-sunset-300);
+
+  --color-huckleberry-600: var(--color-huckleberry-600);
+  --color-huckleberry-500: var(--color-huckleberry-500);
+  --color-huckleberry-400: var(--color-huckleberry-400);
+
+  --color-amber-600: var(--color-amber-600);
+  --color-amber-500: var(--color-amber-500);
+  --color-amber-400: var(--color-amber-400);
+
+  --color-indigo-600: var(--color-indigo-600);
+  --color-indigo-500: var(--color-indigo-500);
+  --color-indigo-400: var(--color-indigo-400);
+
+  --color-slate-600: var(--color-slate-600);
+  --color-slate-500: var(--color-slate-500);
+  --color-slate-400: var(--color-slate-400);
+
+  --color-rust-600: var(--color-rust-600);
+  --color-rust-500: var(--color-rust-500);
+  --color-rust-400: var(--color-rust-400);
+
+  --color-berry-600: var(--color-berry-600);
+  --color-berry-500: var(--color-berry-500);
+  --color-berry-400: var(--color-berry-400);
+
+  --color-brick-600: var(--color-brick-600);
+  --color-brick-500: var(--color-brick-500);
+  --color-brick-400: var(--color-brick-400);
+
+  --color-granite-900: var(--color-granite-900);
+  --color-granite-700: var(--color-granite-700);
+  --color-granite-500: var(--color-granite-500);
+  --color-granite-300: var(--color-granite-300);
+  --color-granite-100: var(--color-granite-100);
+
+  --color-parchment: var(--color-parchment);
+  --color-parchment-dim: var(--color-parchment-dim);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-jakarta);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+}
+
+/* Torn-ridge divider used between sections, echoing the Rattlesnake / Sapphire skyline */
+.ridge-divider {
+  display: block;
+  width: 100%;
+  height: 48px;
+  color: var(--color-parchment);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #18120d;
+    --foreground: #ede4d3;
+    --color-parchment: #18120d;
+    --color-parchment-dim: #201811;
+    --color-granite-100: #2a2117;
+  }
+}
+
+/* Manual toggle (Header dark-mode switch) always wins over the OS preference. */
+:root[data-theme="dark"] {
+  --background: #18120d;
+  --foreground: #ede4d3;
+  --color-parchment: #18120d;
+  --color-parchment-dim: #201811;
+  --color-granite-100: #2a2117;
+}
+
+:root[data-theme="light"] {
+  --background: #faf6ec;
+  --foreground: #22221f;
+  --color-parchment: #faf6ec;
+  --color-parchment-dim: #f2ecdc;
+  --color-granite-100: #e4e1d6;
+}
+
+::selection {
+  background: var(--color-sunset-400);
+  color: var(--color-ink-950);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-ink-400);
+  border-radius: 999px;
+}
+
+/* ---- Motion ---- */
+
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(4%, 6%) scale(1.08); }
+  66% { transform: translate(-3%, 3%) scale(0.96); }
+}
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(-5%, -4%) scale(1.1); }
+  70% { transform: translate(3%, -2%) scale(0.94); }
+}
+.animate-blob-1 {
+  animation: blob-drift-1 18s ease-in-out infinite;
+}
+.animate-blob-2 {
+  animation: blob-drift-2 22s ease-in-out infinite;
+}
+
+@keyframes ridge-sway {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-1.5%); }
+}
+.animate-ridge {
+  animation: ridge-sway 14s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 114, 31, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(232, 114, 31, 0); }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s ease-in-out infinite;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob-1,
+  .animate-blob-2,
+  .animate-ridge,
+  .animate-pulse-ring,
+  .animate-fade-in-up {
+    animation: none;
+  }
+}

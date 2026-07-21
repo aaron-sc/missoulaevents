@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "music",
+    "name": "Music"
+  },
+  {
+    "slug": "the-arts",
+    "name": "The Arts"
+  },
+  {
+    "slug": "food-bev",
+    "name": "Food & Bev"
+  },
+  {
+    "slug": "sports-rec",
+    "name": "Sports Rec"
+  },
+  {
+    "slug": "education",
+    "name": "Education"
+  },
+  {
+    "slug": "government",
+    "name": "Government"
+  },
+  {
+    "slug": "business",
+    "name": "Business"
+  },
+  {
+    "slug": "special-events",
+    "name": "Special Events"
+  }
+]
